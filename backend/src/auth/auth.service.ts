@@ -362,7 +362,7 @@ export class AuthService {
       });
 
     if (error || !data.session) {
-      throw new Error(error?.message ?? 'Falha no login');
+      throw new UnauthorizedException('Email ou senha invalidos.');
     }
 
     return data;
@@ -373,7 +373,7 @@ export class AuthService {
       await this.supabaseService.adminClient.auth.admin.signOut(accessToken);
 
     if (error) {
-      throw new Error(error.message);
+      throw new UnauthorizedException('Token invalido ou expirado.');
     }
   }
 
@@ -390,7 +390,9 @@ export class AuthService {
       );
 
     if (error) {
-      throw new Error(error.message);
+      throw new BadRequestException(
+        'Nao foi possivel enviar a recuperacao de senha.',
+      );
     }
   }
 }
