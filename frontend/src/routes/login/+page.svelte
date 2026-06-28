@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 
-	let { form } = $props();
+	let { data, form } = $props();
 </script>
 
 <svelte:head>
@@ -37,6 +37,9 @@
 			<a href={resolve('/cadastro')}>Criar conta</a>
 		</p>
 		<a class="helper" href={resolve('/auth/esqueci-senha' as '/auth')}>Esqueci minha senha</a>
+		<p class="version" aria-label={`Versao do software ${data.appVersion}`}>
+			Versao {data.appVersion}
+		</p>
 	</form>
 </section>
 
@@ -167,5 +170,13 @@
 		font-weight: 800;
 		text-decoration-thickness: 2px;
 		text-underline-offset: 4px;
+	}
+
+	.version {
+		margin: -4px 0 0;
+		color: var(--color-muted);
+		font-size: 0.78rem;
+		line-height: 1.4;
+		text-align: center;
 	}
 </style>

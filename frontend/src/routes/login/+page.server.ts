@@ -1,4 +1,5 @@
 import { fail, redirect } from '@sveltejs/kit';
+import packageJson from '../../../../package.json';
 
 export function load({ locals, url }) {
 	if (locals.usuarioAuth) {
@@ -6,6 +7,7 @@ export function load({ locals, url }) {
 	}
 
 	return {
+		appVersion: packageJson.version,
 		redirectTo: safeRedirect(url.searchParams.get('redirectTo'))
 	};
 }
