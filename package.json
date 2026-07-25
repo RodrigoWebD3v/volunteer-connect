@@ -17,6 +17,6 @@
     "verify": "npm run lint && npm run format && npm run check && npm test"
   },
   "devDependencies": {
-    "concurrently": "^10.0.3"
+    "concurrently": "^10.0.4"
   }
 }
